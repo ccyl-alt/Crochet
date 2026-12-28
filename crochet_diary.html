@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f5ef">
+<title>Crochet Diary｜我的鉤織手帳</title>
+<style>
+:root{--bg:#f7f5ef;--paper:#fffefa;--ink:#514f46;--muted:#969285;--green:#74866d;--pale:#e9e9de;--line:#eae6dc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans TC",sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
+.app{max-width:760px;margin:auto;min-height:100vh;padding-bottom:82px}
+header{padding:24px 20px 14px;display:flex;justify-content:space-between;align-items:center}
+.eyebrow{font-size:10px;letter-spacing:3px;color:#9a9a88}.brand{font-size:25px;font-weight:700;margin-top:5px}.yarn{background:#eaece2;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;font-size:22px}
+main{padding:0 16px}.hero{background:var(--pale);border-radius:18px;padding:18px;margin:5px 0 20px;position:relative;overflow:hidden}.hero small{letter-spacing:2px;color:#78816f}.hero h2{font-size:19px;margin:10px 0 5px}.hero p{font-size:12px;color:#858576;margin:0}.hero span{position:absolute;right:18px;bottom:8px;font-size:45px;opacity:.7}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.section-title{font-size:16px;font-weight:700;margin-bottom:12px}.btn{background:var(--green);color:white;border-radius:11px;padding:10px 14px;font-size:12px;font-weight:650}.soft{background:#edf0e8;color:#64775d;border-radius:10px;padding:10px 12px;font-size:12px}.outline{background:var(--paper);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 12px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:12px}.project{width:100%;text-align:left;color:inherit}.cover{height:125px;border-radius:11px;background:#efeee7;display:grid;place-items:center;overflow:hidden;font-size:38px}.cover img{width:100%;height:100%;object-fit:cover}.name{font-weight:650;font-size:13px;margin-top:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sub{font-size:11px;color:var(--muted);margin-top:5px}.bar{height:7px;border-radius:10px;background:#eeece4;overflow:hidden;margin-top:9px}.bar i{display:block;height:100%;background:#91a187}
+.empty{text-align:center;padding:28px 12px;color:var(--muted);font-size:12px}.empty b{display:block;font-size:35px;margin-bottom:8px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:3;background:var(--paper);border-top:1px solid var(--line);display:flex;justify-content:center;padding:7px 8px max(8px,env(safe-area-inset-bottom))}nav button{flex:1;max-width:180px;background:none;color:#89877c;font-size:11px;padding:5px}nav button.active{color:#62775f;font-weight:700}nav strong{display:block;font-size:20px;font-weight:400;margin-bottom:2px}
+.page{display:none}.page.active{display:block}.field{margin:12px 0}.field label{display:block;font-size:11px;color:var(--muted);margin:0 0 6px}.field input,.field textarea,.field select,.search{width:100%;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:11px;color:var(--ink);font-size:13px;outline:none}.field textarea{resize:vertical;line-height:1.6}.detail-cover{height:160px;border-radius:16px;background:#eaece3;display:grid;place-items:center;overflow:hidden;font-size:45px;margin-bottom:14px}.detail-cover img{width:100%;height:100%;object-fit:cover}
+.progress-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:15px 0}.modal{position:fixed;inset:0;background:#39382e77;z-index:5;display:none;align-items:flex-end;justify-content:center}.modal.open{display:flex}.modal-inner{width:min(100%,760px);max-height:92vh;overflow:auto;background:#faf9f4;border-radius:20px 20px 0 0;padding:20px 18px max(24px,env(safe-area-inset-bottom))}
+.reader-line{display:flex;align-items:center;gap:10px;text-align:left;width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink);font-size:13px;margin:7px 0}.reader-line.done{background:#edf0e9;border-color:#d8dfd2}.reader-line span:nth-child(2){flex:1}.toast{position:fixed;top:15px;left:50%;transform:translateX(-50%);background:#65785e;color:white;padding:10px 16px;border-radius:20px;font-size:12px;opacity:0;transition:.2s;pointer-events:none;z-index:9}.muted{color:var(--muted)}.danger{color:#b47a72;background:none;font-size:12px}.small{font-size:11px}
+@media(min-width:600px){main{padding:0 24px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.modal{align-items:center}.modal-inner{border-radius:20px;max-width:560px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="eyebrow">MY LITTLE HANDMADE JOURNAL</div><div class="brand">Crochet Diary <span style="color:#9aaa89">✿</span></div></div><div class="yarn">🧶</div></header>
+<main>
+<section class="page active" id="home">
+ <div class="hero"><small>MON PETIT ATELIER</small><h2>今天也來鉤織吧 ♡</h2><p>把每一圈，都變成小小的成就。</p><span>🧸</span></div>
+ <div class="row" style="margin-bottom:12px"><div class="section-title" style="margin:0">我的作品 <span class="muted small" id="count"></span></div><button class="btn" id="add">＋ 新增作品</button></div>
+ <div class="grid" id="projects"></div><div class="empty card" id="empty"><b>🧺</b>還沒有收藏作品<br>建立第一個鉤織計畫吧！</div>
+</section>
+<section class="page" id="library"><div class="section-title">圖解收藏本</div><p class="sub" style="margin:0 0 14px">收好喜歡的圖解，隨時都能找到。</p><input class="search" id="search" placeholder="⌕ 搜尋作品名稱..."><div id="library-list" style="margin-top:12px"></div></section>
+<section class="page" id="progress"><div class="section-title">編織進度</div><p class="sub" style="margin:0 0 14px">一圈一圈，慢慢完成。</p><div id="progress-list"></div></section>
+<section class="page" id="settings"><div class="section-title">手帳設定</div><div class="card"><b>🧶 Crochet Diary</b><p class="sub">Version 1.1 · My handmade journal</p><hr style="border:0;border-top:1px solid var(--line)"><p class="small muted" style="line-height:1.8">作品資料會儲存在這個瀏覽器的本機空間。清除瀏覽器資料或更換裝置前，請先匯出備份。</p><button class="soft" style="width:100%;margin:5px 0" id="export">匯出作品備份 JSON</button><button class="soft" style="width:100%;margin:5px 0" id="import-btn">匯入作品備份 JSON</button><input type="file" id="import-file" accept=".json,application/json" hidden></div></section>
+<section class="page" id="detail"><button class="soft" id="back">← 返回作品列表</button><div id="detail-content" style="margin-top:14px"></div></section>
+</main>
+<nav><button class="active" data-page="home"><strong>⌂</strong>首頁</button><button data-page="library"><strong>▤</strong>圖解收藏</button><button data-page="progress"><strong>◷</strong>進度追蹤</button><button data-page="settings"><strong>⚙</strong>設定</button></nav>
+</div>
+<div class="modal" id="editor"><div class="modal-inner">
+ <div class="row"><b id="editor-title">新增作品</b><button class="outline" id="close">關閉 ×</button></div>
+ <div class="field"><label>作品名稱 *</label><input id="name" placeholder="例如：Stitch 娃娃"></div>
+ <div class="field"><label>封面照片（選填）</label><input id="photo" type="file" accept="image/*"></div>
+ <div class="field"><label>圖解內容（每一圈／層請換行）</label><textarea id="pattern" rows="7" placeholder="R1：MR 6X&#10;R2：6V (12)&#10;R3：12 (X,V) (18)"></textarea></div>
+ <div class="field"><label>總圈數／層數</label><input id="total" type="number" min="1" value="10"></div>
+ <div class="field"><label>計數單位</label><select id="unit"><option>圈</option><option>層</option><option>片</option><option>步驟</option></select></div>
+ <div class="field"><label>材料備註</label><textarea id="notes" rows="2" placeholder="線材、鉤針尺寸、其他注意事項..."></textarea></div>
+ <button class="btn" style="width:100%;margin-top:8px" id="save">儲存作品 ♡</button><div class="small" style="color:#b47a72;margin-top:8px" id="error"></div>
+</div></div>
+<div class="modal" id="reader"><div class="modal-inner"><div class="row"><b>圖解閱讀模式</b><button class="outline" id="reader-close">關閉 ×</button></div><div id="reader-content" style="margin-top:12px"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),KEY='crochet_diary_browser_v1';let projects=[],editing=null,active=null,photoData=null;
+try{projects=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(projects))projects=[]}catch(e){projects=[]}
+const saveData=()=>{try{localStorage.setItem(KEY,JSON.stringify(projects))}catch(e){notify('儲存空間不足，請縮小照片後再試。')}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const notify=s=>{let t=$('toast');t.textContent=s;t.style.opacity=1;clearTimeout(t.timer);t.timer=setTimeout(()=>t.style.opacity=0,1800)};
+const percent=p=>Math.min(100,Math.round((p.current||0)/Math.max(1,p.total)*100));
+const photo=p=>p.photo?`<img src="${p.photo}" alt="作品封面">`:'🧶';
+function page(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));}
+function render(){
+$('count').textContent=projects.length+' 件';$('empty').style.display=projects.length?'none':'block';
+$('projects').innerHTML=projects.map(p=>`<button class="card project" data-open="${p.id}"><div class="cover">${photo(p)}</div><div class="name">${esc(p.name)}</div><div class="sub">${p.current||0}/${p.total} ${esc(p.unit)}</div><div class="bar"><i style="width:${percent(p)}%"></i></div></button>`).join('');
+$('library-list').innerHTML=projects.map(p=>`<button class="card project" style="display:flex;align-items:center;gap:12px;width:100%;margin-bottom:9px" data-open="${p.id}"><div class="cover" style="width:52px;height:52px;flex:none">${photo(p)}</div><div style="text-align:left;min-width:0"><div class="name" style="margin:0">${esc(p.name)}</div><div class="sub">${p.pattern?esc(p.pattern.split('\n').filter(x=>x.trim()).length+' 行圖解'):'尚未輸入圖解'}</div></div><span style="margin-left:auto">›</span></button>`).join('')||'<div class="empty">收藏本目前是空的。</div>';
+$('progress-list').innerHTML=projects.map(p=>`<div class="card" style="margin-bottom:10px"><div class="row"><b style="font-size:13px">${esc(p.name)}</b><b style="font-size:12px;color:#7c8d71">${percent(p)}%</b></div><div class="sub">${p.current||0} / ${p.total} ${esc(p.unit)}</div><div class="bar"><i style="width:${percent(p)}%"></i></div><button class="soft" style="margin-top:12px" data-open="${p.id}">開啟進度 →</button></div>`).join('')||'<div class="empty">新增作品後，就會在這裡看到進度。</div>';
+}
+function editor(p){editing=p?.id||null;photoData=p?.photo||null;$('editor-title').textContent=p?'編輯作品':'新增作品';$('name').value=p?.name||'';$('pattern').value=p?.pattern||'';$('total').value=p?.total||10;$('unit').value=p?.unit||'圈';$('notes').value=p?.notes||'';$('photo').value='';$('error').textContent='';$('editor').classList.add('open')}
+function detail(p){active=p.id;page('detail');$('detail-content').innerHTML=`<div class="detail-cover">${photo(p)}</div><h2 style="font-size:21px;margin:0">${esc(p.name)}</h2><div class="sub">${p.current||0} / ${p.total} ${esc(p.unit)} · ${percent(p)}% 完成</div><div class="bar" style="height:9px;margin-top:12px"><i style="width:${percent(p)}%"></i></div><div class="progress-actions"><button class="outline" id="minus">－ 上一${esc(p.unit)}</button><button class="btn" id="plus">＋ 下一${esc(p.unit)}</button></div><button class="soft" style="width:100%" id="open-reader">▤ 開啟圖解閱讀模式</button><div class="card" style="margin-top:14px"><b style="font-size:13px">材料備註</b><p class="small" style="white-space:pre-wrap;line-height:1.7">${esc(p.notes||'尚未新增備註')}</p></div><div class="row" style="margin-top:18px"><button class="soft" id="edit">✎ 編輯作品</button><button class="danger" id="delete">刪除作品</button></div>`;
+$('plus').onclick=()=>change(1);$('minus').onclick=()=>change(-1);$('open-reader').onclick=()=>reader(p);$('edit').onclick=()=>editor(p);$('delete').onclick=()=>{if(confirm('確定刪除此作品及其進度？')){projects=projects.filter(x=>x.id!==p.id);saveData();render();page('home')}}}
+function change(d){let p=projects.find(x=>x.id===active);if(!p)return;p.current=Math.max(0,Math.min(Number(p.total),Number(p.current||0)+d));saveData();render();detail(p);notify('進度已更新 ♡')}
+function reader(p){$('reader').classList.add('open');let lines=(p.pattern||'').split('\n').filter(x=>x.trim());$('reader-content').innerHTML=`<b style="font-size:14px">${esc(p.name)}</b><p class="sub">點選每一行，標記完成狀態。</p>${lines.length?lines.map((line,i)=>`<button class="reader-line ${i<(p.current||0)?'done':''}" data-line="${i}"><span>${i+1}</span><span>${esc(line)}</span><span>${i<(p.current||0)?'✓':'○'}</span></button>`).join(''):'<div class="empty">尚未輸入圖解內容。</div>'}<p class="sub">完成行數會同步更新目前進度。</p>`;$('reader-content').querySelectorAll('[data-line]').forEach(b=>b.onclick=()=>{let obj=projects.find(x=>x.id===p.id),n=Number(b.dataset.line);obj.current=obj.current===n+1?n:n+1;saveData();detail(obj);reader(obj)})}
+$('add').onclick=()=>editor();$('close').onclick=()=>$('editor').classList.remove('open');$('reader-close').onclick=()=>$('reader').classList.remove('open');$('back').onclick=()=>page('home');
+$('photo').onchange=e=>{let f=e.target.files[0];if(!f)return;if(f.size>1400000){notify('照片請選擇 1.4MB 以下的檔案');e.target.value='';return}let r=new FileReader();r.onload=()=>photoData=r.result;r.readAsDataURL(f)};
+$('save').onclick=()=>{let name=$('name').value.trim();if(!name){$('error').textContent='請先輸入作品名稱。';return}let total=Math.max(1,Number($('total').value)||1),p=projects.find(x=>x.id===editing),data={name,pattern:$('pattern').value,total,unit:$('unit').value,notes:$('notes').value,photo:photoData};if(p)Object.assign(p,data,{current:Math.min(p.current||0,total)});else projects.push({id:String(Date.now()),...data,current:0});saveData();render();$('editor').classList.remove('open');page('home');notify('作品已儲存 ♡')};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>page(b.dataset.page));
+document.addEventListener('click',e=>{let b=e.target.closest('[data-open]');if(b){let p=projects.find(x=>x.id===b.dataset.open);if(p)detail(p)}});
+$('search').oninput=e=>{let q=e.target.value.toLowerCase();$('library-list').querySelectorAll('[data-open]').forEach(b=>b.style.display=b.textContent.toLowerCase().includes(q)?'flex':'none')};
+$('export').onclick=()=>{let blob=new Blob([JSON.stringify(projects,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='crochet-diary-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('import-btn').onclick=()=>$('import-file').click();$('import-file').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let data=JSON.parse(r.result);if(!Array.isArray(data)||!data.every(p=>p&&typeof p.name==='string'&&Number.isFinite(Number(p.total))&&Number.isFinite(Number(p.current))))throw Error();if(confirm('匯入會取代目前的作品資料，確定繼續？')){projects=data;saveData();render();notify('備份匯入完成 ♡')}}catch(err){notify('檔案格式不正確')}};r.readAsText(f);e.target.value=''};
+render();
+})();
+</script>
+</body>
+</html>
